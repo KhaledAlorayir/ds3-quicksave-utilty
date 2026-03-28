@@ -16,6 +16,7 @@ function init() {
 
     if (!existsSync(backupSavesPath)) {
         mkdirSync(backupSavesPath);
+        console.log('created backup directory');
     }
 
     listener.addListener((event) => {
@@ -56,6 +57,7 @@ function loadLatestBackupFile() {
 
 function backupCurrentSaveFile() {
     copyFileSync(saveFile, `${backupSavesPath}/current.sl2`);
+    console.log('backed up current save file');
 }
 
 /**
