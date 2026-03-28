@@ -29,10 +29,6 @@ function init() {
             loadLatestBackupFile();
         }
     });
-
-    setInterval(() => {
-        backupCurrentSaveFile();
-    }, 1000 * 60);
 }
 
 function storeCurrentSaveFile() {
@@ -49,6 +45,8 @@ function storeCurrentSaveFile() {
 }
 
 function loadLatestBackupFile() {
+    backupCurrentSaveFile();
+    
     const currentBackupFiles = readdirSync(backupSavesPath);
     const latestBackupFile = getNewestBackupFile(currentBackupFiles);
     copyFileSync(`${backupSavesPath}/${latestBackupFile}`, saveFile);
