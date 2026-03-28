@@ -10,7 +10,7 @@ const BACKUP_CURRENT_FILE_NAME = 'current.sl2';
 
 const listener = new GlobalKeyboardListener();
 
-init();
+// init();
 
 function init() {
     console.log('dark souls 3 quicksave 🫡💀');
@@ -67,7 +67,8 @@ function backupCurrentSaveFile() {
  * @returns {string}
  */
 function getOldestBackupFile(files) {
-    return files.filter(file => file !== BACKUP_CURRENT_FILE_NAME).toSorted()[0];
+    const parsedFiles = files.filter(file => file !== BACKUP_CURRENT_FILE_NAME).toSorted();
+    return parsedFiles[0];
 }
 
 /**
@@ -76,5 +77,6 @@ function getOldestBackupFile(files) {
  * @returns {string}
  */
 function getNewestBackupFile(files) {
-    return files.filter(file => file !== BACKUP_CURRENT_FILE_NAME).toSorted()[files.length - 1];
+    const parsedFiles = files.filter(file => file !== BACKUP_CURRENT_FILE_NAME).toSorted();
+    return parsedFiles[parsedFiles.length - 1];
 }
