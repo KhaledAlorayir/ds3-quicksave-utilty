@@ -10,7 +10,7 @@ const BACKUP_CURRENT_FILE_NAME = 'current.sl2';
 
 const listener = new GlobalKeyboardListener();
 
-// init();
+init();
 
 function init() {
     console.log('dark souls 3 quicksave 🫡💀');
