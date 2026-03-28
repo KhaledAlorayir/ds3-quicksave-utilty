@@ -5,6 +5,7 @@ const saveFilePath = `${process.env.APPDATA}/DarkSoulsIII/011000013738f27c`;
 const saveFile = `${saveFilePath}/DS30000.sl2`;
 const backupSavesPath = `${process.env.APPDATA}/DarkSoulsIII/backup`;
 const MAX_BACKUP_FILES = 30;
+const BACKUP_CURRENT_FILE_NAME = 'current.sl2';
 
 
 const listener = new GlobalKeyboardListener();
@@ -56,7 +57,7 @@ function loadLatestBackupFile() {
 }
 
 function backupCurrentSaveFile() {
-    copyFileSync(saveFile, `${backupSavesPath}/current.sl2`);
+    copyFileSync(saveFile, `${backupSavesPath}/${BACKUP_CURRENT_FILE_NAME}`);
     console.log('backed up current save file');
 }
 
@@ -66,7 +67,7 @@ function backupCurrentSaveFile() {
  * @returns {string}
  */
 function getOldestBackupFile(files) {
-    return files.toSorted()[0];
+    return files.filter(file => file !== BACKUP_CURRENT_FILE_NAME).toSorted()[0];
 }
 
 /**
@@ -75,5 +76,5 @@ function getOldestBackupFile(files) {
  * @returns {string}
  */
 function getNewestBackupFile(files) {
-    return files.toSorted()[files.length - 1];
+    return files.filter(file => file !== BACKUP_CURRENT_FILE_NAME).toSorted()[files.length - 1];
 }
